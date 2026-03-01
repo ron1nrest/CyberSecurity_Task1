@@ -1,0 +1,39 @@
+def encrypt_caesar(text: str, shift: int) -> str:
+    """Зашифровывает строку с помощью шифра Цезаря."""
+    result = ""
+    for char in text:
+        if char.isalpha():
+            # Определяем регистр для корректного сдвига (ASCII)
+            start = ord('a') if char.islower() else ord('A')
+            # Сдвигаем символ и возвращаем в алфавитный диапазон
+            shifted_char = chr((ord(char) - start + shift) % 26 + start)
+            result += shifted_char
+        elif char.isdigit():
+            # Сдвиг для цифр (0-9)
+            shifted_char = chr((ord(char) - ord('0') + shift) % 10 + ord('0'))
+            result += shifted_char
+        else:
+            # Спецсимволы оставляем без изменений
+            result += char
+    return result
+
+
+def decrypt_caesar(text: str, shift: int) -> str:
+    """Расшифровывает строку, зашифрованную шифром Цезаря."""
+    # Расшифровка — это тот же сдвиг, но в обратную сторону
+    return encrypt_caesar(text, -shift)
+
+
+if __name__ == "__main__":
+    user_password = input("Введите пароль для безопасного сохранения: ")
+
+    # ключ сдвига
+    SHIFT_KEY = 5
+
+    # Шифрование
+    encrypted_pass = encrypt_caesar(user_password, SHIFT_KEY)
+    print(f"\n[+] Зашифрованный пароль для БД: {encrypted_pass}")
+
+    # Расшифровка (для проверки)
+    decrypted_pass = decrypt_caesar(encrypted_pass, SHIFT_KEY)
+    print(f"[+] Исходный расшифрованный пароль: {decrypted_pass}")
